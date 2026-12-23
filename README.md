@@ -13,7 +13,18 @@ It is modelled parametrically in [SolidCraft](https://solidcraft.app). `fanfold.
 | `print/fanfold.3mf` | All 4 parts, already laid flat for printing. In the slicer, pick the parts you want to print. |
 | `fanfold.sc` | The SolidCraft design. |
 | `fanfold.ts` | The parametric source, a SolidCraft `run_script` program. |
+| `run.py` | Runs `fanfold.ts` in the running SolidCraft app. See below. |
 | `lip.py` | Checks that the lid lip clears the cards as they fan out. |
+
+## Changing the model
+
+`fanfold.ts` is a TypeScript program that rebuilds the whole wallet from the parameters at its top (walls, clearances, magnet size, number of cards and so on). To run it:
+
+1. Open SolidCraft. Its control port must be on (`solidcraft --control 27878`).
+2. Edit the values you want in `fanfold.ts`.
+3. Run `./run.py fanfold.ts`.
+
+The model is built in a new tab of the running app. If a step fails, `run.py` prints the line where it failed. `./run.py --help` lists the options. It needs Python 3 and `solidcraft-cli`, and no other packages.
 
 ## Parts
 
