@@ -4,15 +4,15 @@ A slim 3D-printed wallet for 7 cards plus a cash pocket. Turn the lid and a step
 
 ![Fanfold opening](docs/opening.gif)
 
-It is modelled parametrically in [SolidCraft](https://solidcraft.app). `wallet.ts` builds the whole model from scratch, so you can change a parameter and rebuild.
+It is modelled parametrically in [SolidCraft](https://solidcraft.app). `fanfold.ts` builds the whole model from scratch, so you can change a parameter and rebuild.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `print/wallet7_all.3mf` | All 4 parts, already laid flat for printing. In the slicer, pick the parts you want to print. |
-| `wallet7.sc` | The SolidCraft design. |
-| `wallet.ts` | The parametric source, a SolidCraft `run_script` program. |
+| `print/fanfold.3mf` | All 4 parts, already laid flat for printing. In the slicer, pick the parts you want to print. |
+| `fanfold.sc` | The SolidCraft design. |
+| `fanfold.ts` | The parametric source, a SolidCraft `run_script` program. |
 | `lip.py` | Checks that the lid lip clears the cards as they fan out. |
 
 ## Parts
