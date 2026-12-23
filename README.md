@@ -2,6 +2,8 @@
 
 A slim 3D-printed wallet for 7 cards plus a cash pocket. Turn the lid and a stepped lever fans the cards out. The cash pocket fits folded notes or a Chipolo ONE tracker.
 
+![Fanfold opening](docs/opening.gif)
+
 It is modelled parametrically in [SolidCraft](https://solidcraft.app). `wallet.ts` builds the whole model from scratch, so you can change a parameter and rebuild.
 
 ## Files
@@ -14,6 +16,8 @@ It is modelled parametrically in [SolidCraft](https://solidcraft.app). `wallet.t
 | `lip.py` | Checks that the lid lip clears the cards as they fan out. |
 
 ## Parts
+
+![Exploded view: lid, container, lever, body](docs/exploded.png)
 
 - **Body**: the shell, with the pivot pin and the card zone.
 - **Lid**: turns about the pivot. A dovetail slot rides on a post on the drawer, which holds the lid down and stops it at 0° and 45°.
@@ -42,8 +46,16 @@ Check the polarity before you glue.
 ## Assembly
 
 1. Put the lever on the body's pivot pin.
+
+   ![Step 1: lever on the pivot pin](docs/step1.png)
+
 2. Put the container into the body.
+
+   ![Step 2: container into the body](docs/step2.png)
+
 3. Turn the lid to the 45° open position, lower it so the post drops through the entry hole at the end of the slot, then close it.
+
+   ![Step 3: lid lowered at 45 degrees](docs/step3.png)
 
 ## Credits
 
