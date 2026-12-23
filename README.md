@@ -14,7 +14,7 @@ It is modelled parametrically in [SolidCraft](https://solidcraft.app). `fanfold.
 | `fanfold.sc` | The SolidCraft design. |
 | `fanfold.ts` | The parametric source, a SolidCraft `run_script` program. |
 | `run.py` | Runs `fanfold.ts` in the running SolidCraft app. See below. |
-| `lip.py` | Checks that the lid lip clears the cards as they fan out. |
+| `lip.py` | Early check (v5) that the lid lip clears the rising cards. It has its own hard-coded values. |
 
 ## Changing the model
 
@@ -24,7 +24,9 @@ It is modelled parametrically in [SolidCraft](https://solidcraft.app). `fanfold.
 2. Edit the values you want in `fanfold.ts`.
 3. Run `./run.py fanfold.ts`.
 
-The model is built in a new tab of the running app. If a step fails, `run.py` prints the line where it failed. `./run.py --help` lists the options. It needs Python 3 and `solidcraft-cli`, and no other packages.
+The model is built in a new tab of the running app. If a step fails, `run.py` prints the line where it failed. `./run.py --help` lists the options.
+
+What each parameter does, which ones are safe to change and what has been tested: [docs/parameters.md](docs/parameters.md). It needs Python 3 and `solidcraft-cli`, and no other packages.
 
 ## Parts
 

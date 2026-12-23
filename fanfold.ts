@@ -3,7 +3,7 @@
 // Y = card length (pivot end at y=0), Z = thickness. All mm.
 // Parts: Body (print on back), Lid (print outer face down), Lever (flat), Container (floor down).
 
-// ---- parameters ----
+// ---- parameters ----  (what they do and which are safe to change: docs/parameters.md)
 const nCards = 7;
 const cardW = 54.0, cardL = 85.6;
 const cardZone = 6.8;        // stack 5.9 mm measured + embossed card + play
@@ -57,6 +57,7 @@ const rArc = (lipY - P) - 0.5;                    // container top arc radius
 const magX = (bossX0 + (W - t)) / 2, magY = t + 0.45 + magD / 2;
 const rEnd = (f: number) => 35.5 - (f - 0.1) * 30; // lever reach per layer (from Maker Wallet)
 const lipW = (f: number) => 5.4 + 7.0 * f;          // card-zone lip width per layer
+const rQ = Math.hypot(postX - P, postY - P), aQ = Math.atan2(postY - P, postX - P) * 180 / Math.PI;   // post radius/angle about the pivot
 
 function box(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, name: string) {
   solid.box({ length: x1 - x0, width: y1 - y0, height: z1 - z0, corner: [x0, y0, z0], body_name: name, name });
@@ -94,6 +95,8 @@ function roundFootprint(name: string, zMid: number, x0: number, x1: number, y0: 
   solid.fillet({ edges: [[x0, y1, zMid], [x1, y1, zMid]], radius: rTop });
 }
 
+// @@stage  (run.py runs each stage as its own run_script call, with everything above the first stage prepended,
+//           because one call is limited to 120 s)
 // ---- Body ----
 box(0, W, 0, L, 0, Hb, "Body");
 roundFootprint("Body", Hb / 2, 0, W, 0, L);
@@ -157,7 +160,6 @@ cyl(P, P, zCard1, Hb, rBore, "HubBore");
 cyl(magX, magY, Hb - 0.01, Hb + magLidH, magD / 2, "MagLT");
 cut("Lid", ["HubBore", "MagLT"]);
 if (magTR) { cyl(magTRx, magTRy, Hb - 0.01, Hb + magLidH, magD / 2, "MagLT2"); cut("Lid", ["MagLT2"]); }
-const rQ = Math.hypot(postX - P, postY - P), aQ = Math.atan2(postY - P, postX - P) * 180 / Math.PI;
 if (guide === "post") {
   // dovetail slot in the lid: the fixed post moves clockwise in the lid frame as the lid opens
   const deg = 180 / Math.PI;
@@ -183,6 +185,7 @@ if (guide === "post") {
   cut("Lid", ["SlotDT", "SlotEndN", "SlotEndC", "SlotEndT", "SlotEntry"]);
 }
 
+// @@stage
 // ---- Lever ----
 cyl(P, P, tb + 0.25, zCard1 - 0.1, rLevRing, "Lever");
 const parts: string[] = [];
@@ -274,6 +277,7 @@ if (ramps) {
 // magnet pocket last, so nothing added above (ramps) can fill it
 if (magTR) { cyl(magTRx, magTRy, Hb - 0.2 - magBodyH, Hb + 1, magD / 2, "MagCT"); cut("Container", ["MagCT"]); }
 
+// @@stage
 // ---- organic grip pattern (v6): Voronoi cells recessed into lid face and back ----
 // jittered hex sites, cells inset by half the wall, clipped to a border; seeded so it rebuilds identically
 function rng(seed: number) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }

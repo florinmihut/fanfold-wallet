@@ -75,27 +75,46 @@ def main():
             sys.exit(f"could not open a new tab: {text}")
         print(f"new tab: {tab}")
 
-    print(f"running {a.script} ...", flush=True)
-    err, text = m.tool("run_script", {"source": source, "deltas": False})
-    m.close()
-
-    try:
-        reply = json.loads(text)
-    except ValueError:
-        reply = None
-    if a.full or reply is None:
-        print(text)
-    elif err or not reply.get("ok", False):
-        e = reply.get("error", {})
-        print(f"FAILED at line {e.get('line')}: {e.get('message', text)}")
-        if e.get("source_line"):
-            print(f"  {e['source_line']}")
+    # One run_script call may take at most 120 s. A script can be cut into stages with lines that
+    # start with "// @@stage": everything before the first marker (parameters, derived values,
+    # helpers) is the header, prepended to every stage; the stages run one after another in the tab.
+    lines = source.split("\n")
+    marks = [i for i, l in enumerate(lines) if l.startswith("// @@stage")]
+    if marks:
+        header = lines[:marks[0]]
+        bounds = marks + [len(lines)]
+        stages = [(bounds[k], lines[bounds[k]:bounds[k + 1]]) for k in range(len(marks))]
     else:
-        print(f"ok: {reply.get('commands')} commands")
-        if "output" in reply:
+        header, stages = [], [(0, lines)]
+
+    for n, (start, body) in enumerate(stages, 1):
+        label = f" (stage {n}/{len(stages)})" if len(stages) > 1 else ""
+        print(f"running {a.script}{label} ...", flush=True)
+        err, text = m.tool("run_script", {"source": "\n".join(header + body), "deltas": False})
+        try:
+            reply = json.loads(text)
+        except ValueError:
+            reply = None
+        failed = err or reply is None or not reply.get("ok", False)
+        if a.full or reply is None:
+            print(text)
+        if failed:
+            if reply is not None:
+                e = reply.get("error", {})
+                line = e.get("line")
+                if isinstance(line, int) and line > len(header):   # map back to the file's line number
+                    line = start + (line - len(header))
+                print(f"FAILED at line {line}: {e.get('message', text)}")
+                if e.get("source_line"):
+                    print(f"  {e['source_line']}")
+                print("(the failed stage was rolled back; earlier stages stay in the tab)" if n > 1 else "")
+            m.close()
+            sys.exit(1)
+        print(f"  ok: {reply.get('commands')} commands")
+        if reply.get("output"):
             print(reply["output"])
-        print(json.dumps(reply.get("value"), indent=1))
-    sys.exit(1 if err or (reply is not None and not reply.get("ok", False)) else 0)
+    m.close()
+    print(json.dumps(reply.get("value"), indent=1))
 
 
 if __name__ == "__main__":
