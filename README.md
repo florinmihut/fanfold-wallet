@@ -26,7 +26,9 @@ It is modelled parametrically in [SolidCraft](https://solidcraft.app). `fanfold.
 
 The model is built in a new tab of the running app. If a step fails, `run.py` prints the line where it failed. `./run.py --help` lists the options.
 
-What each parameter does, which ones are safe to change and what has been tested: [docs/parameters.md](docs/parameters.md). It needs Python 3 and `solidcraft-cli`, and no other packages.
+It needs Python 3 and `solidcraft-cli`, and no other packages.
+
+What each parameter does, which ones are safe to change and what has been tested: [docs/parameters.md](docs/parameters.md).
 
 ## Parts
 
