@@ -107,9 +107,21 @@ solid.fillet({ edges: [[W - t, 50, Hb], [30, t, Hb]], radius: leadR });
 cyl(P, P, tb, Hb - 0.2, rPin, "Pin");
 box(bossX0, W - t + 0.3, t - 0.3, 12, tb, Hb, "Boss");
 solid.fillet({ edges: [[bossX0, 7, Hb], [52, 12, Hb]], radius: 0.5 });
-box(t - 0.3, t + ledge, levTop + 0.5, L - 13, zCard1, zFloor0, "RibL");
-box(W - t - ledge, W - t + 0.3, 12.5, 86, zCard1, zFloor0, "RibR");
-box(P + 12, bossX0, t - 0.3, t + ledge, zCard1, zFloor0, "RibB");
+// container support ribs, 45 deg underside (v7e: square ribs overhung 0.7 mm and dropped strands; body prints on its back)
+// cross-section: flat top 'ledge' wide at zFloor0, sloping down to the wall at zCard1 (ledge = zFloor0 - zCard1), 0.3 into the wall
+const ribPts = (w: number, s: number) => [[w - 0.3 * s, zFloor0], [w + ledge * s, zFloor0], [w, zCard1], [w - 0.3 * s, zCard1]];
+sketch.create({ plane: "XZ", offset: levTop + 0.5, name: "RibLSk" });       // XZ sketch: [x, -z], extrudes +Y
+sketch.line({ points: ribPts(t, 1).map(([x, z]) => [x, -z]), closed: true });
+sketch.finish({});
+solid.extrude({ distance: (L - 13) - (levTop + 0.5), operation: "new", body_name: "RibL", name: "RibL" });
+sketch.create({ plane: "XZ", offset: 12.5, name: "RibRSk" });
+sketch.line({ points: ribPts(W - t, -1).map(([x, z]) => [x, -z]), closed: true });
+sketch.finish({});
+solid.extrude({ distance: 86 - 12.5, operation: "new", body_name: "RibR", name: "RibR" });
+sketch.create({ plane: "YZ", offset: P + 12, name: "RibBSk" });             // YZ sketch: [y, z], extrudes +X
+sketch.line({ points: ribPts(t, 1), closed: true });
+sketch.finish({});
+solid.extrude({ distance: bossX0 - (P + 12), operation: "new", body_name: "RibB", name: "RibB" });
 join("Body", ["Pin", "Boss", "RibL", "RibR", "RibB"]);
 cyl(magX, magY, Hb - magBodyH, Hb + 1, magD / 2, "MagBT");
 cut("Body", ["MagBT"]);

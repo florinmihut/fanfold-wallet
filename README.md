@@ -9,7 +9,7 @@ It is modelled parametrically in [SolidCraft](https://solidcraft.app). `wallet.t
 | File | What it is |
 | --- | --- |
 | `print/wallet7_all.3mf` | All 4 parts, already laid flat for printing. In the slicer, pick the parts you want to print. |
-| `wallet7_v7d.sc` | The SolidCraft design. |
+| `wallet7.sc` | The SolidCraft design. |
 | `wallet.ts` | The parametric source, a SolidCraft `run_script` program. |
 | `lip.py` | Checks that the lid lip clears the cards as they fan out. |
 
